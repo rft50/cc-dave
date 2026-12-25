@@ -1,8 +1,8 @@
 ﻿namespace Dave.Cards;
 
-// 1-cost, +1 Powerdrive, -4 Overdrive
-// A: -3 Overdrive
-// B: -2 Overdrive, but exhaust
+// 1-cost, +1 Powerdrive, 4 Underdrive
+// A: 3 Underdrive
+// B: 2 Underdrive, but exhaust
 [CardMeta(rarity = Rarity.uncommon, upgradesTo = new[] { Upgrade.A, Upgrade.B })]
 public class InvestmentCard : Card
 {
@@ -10,15 +10,15 @@ public class InvestmentCard : Card
     {
         var cost = upgrade switch
         {
-            Upgrade.A => -3,
-            Upgrade.B => -2,
-            _ => -4
+            Upgrade.A => 3,
+            Upgrade.B => 2,
+            _ => 4
         };
 
         return new List<CardAction>
         {
             new AStatus { status = Status.powerdrive, statusAmount = 1, targetPlayer = true },
-            new AStatus { status = Status.overdrive, statusAmount = cost, targetPlayer = true }
+            new AStatus { status = ModEntry.Instance.KokoroApi.V2.DriveStatus.Underdrive, statusAmount = cost, targetPlayer = true }
         };
     }
 

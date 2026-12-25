@@ -20,7 +20,7 @@ namespace Dave.Cards
                         new AAttack { damage = GetDmg(s, 10) }
                     }, new List<CardAction>
                     {
-                        new ShieldHurtAction { hurtAmount = 3 }
+                        new AHurt { hurtAmount = 3, targetPlayer = true, hurtShieldsFirst = true }
                     });
                     actions = new List<CardAction>
                     {
@@ -35,13 +35,13 @@ namespace Dave.Cards
                         new AAttack { damage = GetDmg(s, 10) }
                     }, new List<CardAction>
                     {
-                        new ShieldHurtAction { hurtAmount = 3 }
+                        new AHurt { hurtAmount = 3, targetPlayer = true , hurtShieldsFirst = true }
                     });
                     break;
                 case Upgrade.B:
                     actions = RandomChoiceActionFactory.BuildActions(new List<CardAction>
                     {
-                        new ShieldHurtAction { hurtAmount = 3 }
+                        new AHurt { hurtAmount = 3, targetPlayer = true , hurtShieldsFirst = true }
                     }, new List<CardAction>
                     {
                         new AAttack { damage = GetDmg(s, 10) }

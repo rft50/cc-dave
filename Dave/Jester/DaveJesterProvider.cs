@@ -119,9 +119,10 @@ internal class JesterShieldHurtCostEntry : IJesterApi.IEntry
 
     public IEnumerable<CardAction> GetActions(State s, Combat c) =>
     [
-        new ShieldHurtAction
+        new AHurt()
         {
-            hurtAmount = Count
+            hurtAmount = Count,
+            targetPlayer = true
         }
     ];
 

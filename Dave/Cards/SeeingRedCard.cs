@@ -29,7 +29,7 @@ public class SeeingRedCard : Card
         {
             builtActions[0],
             builtActions[2],
-            new ShieldHurtAction { hurtAmount = shieldHurt },
+            new AHurt { hurtAmount = shieldHurt, targetPlayer = true , hurtShieldsFirst = true },
             new AStatus { status = Status.overdrive, statusAmount = upgrade == Upgrade.B ? 2 : 1, targetPlayer = true },
             builtActions[1]
         };

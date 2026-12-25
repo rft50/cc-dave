@@ -10,16 +10,6 @@ public class Roulette : Artifact, IDaveApi.IRollHook
 {
     public int Count;
 
-    public Roulette()
-    {
-        ModEntry.Instance.RollHookManager.Register(this, 0);
-    }
-
-    public override void OnRemoveArtifact(State state)
-    {
-        ModEntry.Instance.RollHookManager.Unregister(this);
-    }
-
     public override List<Tooltip>? GetExtraTooltips() => new()
     {
         new TTCard { card = new PerfectOddsCard() }
@@ -29,12 +19,6 @@ public class Roulette : Artifact, IDaveApi.IRollHook
 
     public void OnRoll(State state, Combat combat, bool isRed, bool isBlack, bool isRoll)
     {
-        if (!ArtifactUtil.PlayerHasArtifact(state, this))
-        {
-            ModEntry.Instance.RollHookManager.Unregister(this);
-            return;
-        }
-
         if (!isRoll) return;
 
         Count++;

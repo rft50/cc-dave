@@ -2,8 +2,8 @@
 
 namespace Dave.Cards;
 
-// 0-cost, -2 Overdrive, 1 Energy, Red to rig 2 Black
-// A: -1 Overdrive
+// 0-cost, 2 Underdrive, 1 Energy, Red to rig 2 Black
+// A: 1 Underdrive
 // B: Rig 3 instead
 [CardMeta(rarity = Rarity.common, upgradesTo = new[] { Upgrade.A, Upgrade.B })]
 public class WindupCard : Card
@@ -18,7 +18,7 @@ public class WindupCard : Card
         return new List<CardAction>
         {
             builtActions[0],
-            new AStatus { status = Status.overdrive, statusAmount = upgrade == Upgrade.A ? -1 : -2, targetPlayer = true },
+            new AStatus { status = ModEntry.Instance.KokoroApi.V2.DriveStatus.Underdrive, statusAmount = upgrade == Upgrade.A ? 1 : 2, targetPlayer = true },
             new AEnergy { changeAmount = 1 },
             builtActions[1]
         };

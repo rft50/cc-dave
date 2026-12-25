@@ -94,8 +94,8 @@ public class ModEntry : SimpleMod
         MoreDifficultiesApi = helper.ModRegistry.GetApi<IMoreDifficultiesApi>("TheJazMaster.MoreDifficulties");
         JesterApi = helper.ModRegistry.GetApi<IJesterApi>("rft.Jester");
         DraculaApi = helper.ModRegistry.GetApi<IDraculaApi>("Shockah.Dracula");
-        RollHookManager = new HookManager<IDaveApi.IRollHook>();
-        RollModifierManager = new HookManager<IDaveApi.IRollModifier>();
+        RollHookManager = new HookManager<IDaveApi.IRollHook>("rft.Dave::RollHook");
+        RollModifierManager = new HookManager<IDaveApi.IRollModifier>("rft.Dave::RollModifier");
         
         RollModifierManager.Register(new RiggingRollModifier(), 0);
 
@@ -362,7 +362,6 @@ public class ModEntry : SimpleMod
         RedBlackCondition.Red = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/red.png")).Sprite;
         RedBlackCondition.Black = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/black.png")).Sprite;
         RandomMoveFoeAction.Spr = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/random_move_foe.png")).Sprite;
-        ShieldHurtAction.Spr = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/shield_hurt.png")).Sprite;
         
         // post registration
         helper.Events.OnModLoadPhaseFinished += (_, phase) =>

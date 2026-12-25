@@ -15,16 +15,6 @@ public class Chip : Artifact, IDaveApi.IRollHook
 
     private Spr _sprite = Neutral;
 
-    public Chip()
-    {
-        ModEntry.Instance.RollHookManager.Register(this, 0);
-    }
-
-    public override void OnRemoveArtifact(State state)
-    {
-        ModEntry.Instance.RollHookManager.Unregister(this);
-    }
-
     public override void OnPlayerPlayCard(int energyCost, Deck deck, Card card, State state, Combat combat, int handPosition,
         int handCount)
     {
@@ -38,12 +28,6 @@ public class Chip : Artifact, IDaveApi.IRollHook
 
     public void OnRoll(State state, Combat combat, bool isRed, bool isBlack, bool isRoll)
     {
-        if (!ArtifactUtil.PlayerHasArtifact(state, this))
-        {
-            ModEntry.Instance.RollHookManager.Unregister(this);
-            return;
-        }
-
         _sprite = isRed switch
         {
             true when isBlack => Both,

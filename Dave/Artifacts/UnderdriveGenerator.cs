@@ -1,6 +1,6 @@
 ﻿namespace Dave.Artifacts;
 
-// Underdrive Generator: +1 Energy, every other turn, gain -1 overdrive
+// Underdrive Generator: +1 Energy, every other turn, gain 1 underdrive
 
 [ArtifactMeta(pools = new[] { ArtifactPool.Boss }, unremovable = true)]
 public class UnderdriveGenerator : Artifact
@@ -13,10 +13,8 @@ public class UnderdriveGenerator : Artifact
 
     public override int? GetDisplayNumber(State s) => count;
 
-    public override List<Tooltip> GetExtraTooltips() => new()
-    {
-        new TTGlossary("status.overdrive", -1)
-    };
+    public override List<Tooltip> GetExtraTooltips() =>
+        StatusMeta.GetTooltips(ModEntry.Instance.KokoroApi.V2.DriveStatus.Underdrive, 1);
 
     public override void OnTurnStart(State state, Combat combat)
     {
@@ -27,8 +25,8 @@ public class UnderdriveGenerator : Artifact
         
         combat.QueueImmediate(new AStatus
         {
-            status = Enum.Parse<Status>("overdrive"),
-            statusAmount = -1,
+            status = ModEntry.Instance.KokoroApi.V2.DriveStatus.Underdrive,
+            statusAmount = 1,
             targetPlayer = true
         });
     }

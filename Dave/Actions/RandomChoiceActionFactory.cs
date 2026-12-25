@@ -47,7 +47,7 @@ public static class RandomChoiceActionFactory
     {
         var data = new RandomChoiceActionData();
 
-        var info = ModEntry.Instance.RollModifierManager
+        var info = ModEntry.Instance.RollModifierManager.GetHooksWithProxies(ModEntry.Instance.Helper.Utilities.ProxyManager, s.EnumerateAllArtifacts())
             .Select(d => d.ModifyRoll(s, c))
             .FirstOrDefault(d => d != null);
         
@@ -59,7 +59,7 @@ public static class RandomChoiceActionFactory
             PureRandomRoll(s, data, bias);
         }
             
-        foreach (var rollHook in ModEntry.Instance.RollHookManager.ToList())
+        foreach (var rollHook in ModEntry.Instance.RollHookManager.GetHooksWithProxies(ModEntry.Instance.Helper.Utilities.ProxyManager, s.EnumerateAllArtifacts()))
         {
             rollHook.OnRoll(s, c, data.IsRed, data.IsBlack, data.IsRoll);
         }

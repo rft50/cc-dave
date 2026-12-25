@@ -57,7 +57,7 @@
         },
         "UnderdriveGenerator": {
             "name": "UNDERDRIVE GENERATOR",
-            "description": "Gain 1 extra <c=energy>ENERGY</c> every turn. <c=downside>Gain -1 <c=status>OVERDRIVE</c> every 2 turns</c>."
+            "description": "Gain 1 extra <c=energy>ENERGY</c> every turn. <c=downside>Gain 1 <c=status>UNDERDRIVE</c> every 2 turns</c>."
         },
         "RiggedDice": {
             "name": "RIGGED DICE",
@@ -90,7 +90,7 @@
             },
             "Books": {
                 "name": "COLORED SHARDS",
-                "description": "Whenever you play a card and have no <c=status>RIGGING</c>, spend 2 <c=status>Shard</c> to make it <c=status>DUAL RIGGED</c>."
+                "description": "Whenever you play a card and have no <c=status>RIGGING</c>, spend 2 <c=status>SHARD</c> to make it <c=status>DUAL RIGGED</c>."
             },
             "CAT": {
                 "name": "PAIR OF ACES",

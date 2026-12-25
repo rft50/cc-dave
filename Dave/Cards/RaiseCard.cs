@@ -17,7 +17,7 @@ public class RaiseCard : Card
             default:
                 actions = RandomChoiceActionFactory.BuildActions(new List<CardAction>
                 {
-                    new AStatus { status = Status.overdrive, statusAmount = -1, targetPlayer = true }
+                    new AStatus { status = ModEntry.Instance.KokoroApi.V2.DriveStatus.Underdrive, statusAmount = 1, targetPlayer = true }
                 }, new List<CardAction>
                 {
                     new AStatus { status = Status.overdrive, statusAmount = 1, targetPlayer = true }
@@ -26,7 +26,7 @@ public class RaiseCard : Card
             case Upgrade.A:
                 actions = RandomChoiceActionFactory.BuildActions(new List<CardAction>
                 {
-                    new AStatus { status = Status.overdrive, statusAmount = -1, targetPlayer = true }
+                    new AStatus { status = ModEntry.Instance.KokoroApi.V2.DriveStatus.Underdrive, statusAmount = 1, targetPlayer = true }
                 }, new List<CardAction>
                 {
                     new AStatus { status = Status.overdrive, statusAmount = 2, targetPlayer = true }
@@ -35,7 +35,7 @@ public class RaiseCard : Card
             case Upgrade.B:
                 actions = RandomChoiceActionFactory.BuildActions(new List<CardAction>
                 {
-                    new AStatus { status = Status.overdrive, statusAmount = -2, targetPlayer = true }
+                    new AStatus { status = ModEntry.Instance.KokoroApi.V2.DriveStatus.Underdrive, statusAmount = 2, targetPlayer = true }
                 }, new List<CardAction>
                 {
                     new AStatus { status = Status.overdrive, statusAmount = 3, targetPlayer = true }

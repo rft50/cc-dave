@@ -2,7 +2,7 @@
 
 namespace Dave.Cards
 {
-    // 1-cost, move enemy 1, move self 1 (both random)
+    // 1-cost, move enemy 2, move self 1 (both random)
     // A: 0-cost
     // B: 2 distance on enemy, you gain Evade
     [CardMeta(rarity = Rarity.common, upgradesTo = new[] { Upgrade.A, Upgrade.B })]
@@ -19,7 +19,7 @@ namespace Dave.Cards
             }
             else
             {
-                list.Add(new RandomMoveFoeAction { Dist = 1 });
+                list.Add(new RandomMoveFoeAction { Dist = 2 });
                 list.Add(new AMove { dir = 1, targetPlayer = true, isRandom = true });
             }
             

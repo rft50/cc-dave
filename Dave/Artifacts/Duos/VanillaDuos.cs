@@ -165,7 +165,7 @@ public class DavePeriDuoArtifact : Artifact, IDuoArtifact
     public override int ModifyBaseDamage(int baseDamage, Card? card, State state, Combat? combat, bool fromPlayer)
     {
         var meta = card?.GetMeta();
-        if (state.ship.Get(Status.overdrive) < 0 && meta != null && (meta.deck == Deck.peri || meta.deck == ModEntry.Instance.DaveDeck.Deck))
+        if (state.ship.Get(ModEntry.Instance.KokoroApi.V2.DriveStatus.Underdrive) > 0 && meta != null && (meta.deck == Deck.peri || meta.deck == ModEntry.Instance.DaveDeck.Deck))
         {
             return 1;
         }
@@ -174,9 +174,7 @@ public class DavePeriDuoArtifact : Artifact, IDuoArtifact
     }
 
     public override List<Tooltip>? GetExtraTooltips() =>
-    [
-        new TTGlossary("status.overdrive", -1)
-    ];
+        StatusMeta.GetTooltips(ModEntry.Instance.KokoroApi.V2.DriveStatus.Underdrive, 1);
 }
 
 public class DaveIsaacDuoArtifact : Artifact, IDuoArtifact
